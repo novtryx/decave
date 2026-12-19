@@ -55,6 +55,9 @@ export default function OrderSummary({
     0
   );
   const total = subtotal + serviceFee - referralDiscount + cocktailSubtotal;
+  // A ₦0 ticket is free: no payment page, the ticket is emailed straight away.
+  const isFreeTicket = Number(ticketData.price) === 0;
+  const nothingToPay = isFreeTicket && total === 0;
 
   const savings =
     ticketData.originalPrice && ticketData.originalPrice > ticketData.price
@@ -80,7 +83,9 @@ export default function OrderSummary({
               Discounted general admission for {ticketData.personCount ?? "1 person"}
             </p>
           </div>
-          <h4 className="text-[#F9F7F4] font-semibold">₦{ticketData.price.toLocaleString()}</h4>
+          <h4 className="text-[#F9F7F4] font-semibold">
+            {isFreeTicket ? "FREE" : `₦${ticketData.price.toLocaleString()}`}
+          </h4>
         </div>
 
         {/* Savings */}
@@ -183,6 +188,11 @@ export default function OrderSummary({
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
               Processing...
             </>
+          ) : nothingToPay ? (
+            <>
+              <RiLockLine size={20} />
+              Get Free Ticket{quantity > 1 ? "s" : ""}
+            </>
           ) : (
             <>
               <RiLockLine size={20} />
@@ -194,7 +204,9 @@ export default function OrderSummary({
         {/* Security Note */}
         <div className="mt-6 text-center">
           <p className="text-[#666] text-sm">
-            🔒 Your payment is secured with 256-bit SSL encryption
+            {nothingToPay
+              ? "🎟️ No payment needed. Your ticket will be sent to your email."
+              : "🔒 Your payment is secured with 256-bit SSL encryption"}
           </p>
         </div>
       </div>

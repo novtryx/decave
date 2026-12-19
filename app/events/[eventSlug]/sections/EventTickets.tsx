@@ -108,7 +108,11 @@ export default function EventTickets({
           key={ticket._id}
           id={ticket._id}
           name={ticket.ticketName}
-          price={`${ticket.currency} ${ticket.price.toLocaleString()}`}
+          price={
+            Number(ticket.price) === 0
+              ? "FREE"
+              : `${ticket.currency} ${ticket.price.toLocaleString()}`
+          }
           features={ticket.benefits}
           badge={
             isEventPast

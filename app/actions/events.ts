@@ -170,11 +170,16 @@ export async function getEventById(eventId: string): Promise<Event> {
 }
 
 /**
- * Fetch only published events
+ * Fetch only published events that are set to visible.
+ * Events marked "not visible" in the admin are left out of every list on
+ * the site, but their own page (/events/<slug>) still opens for anyone
+ * who has the link, because that page uses getEventByTitle instead.
  */
 export async function getPublishedEvents(params?: { page?: number; limit?: number }): Promise<EventsResponse> {
   const allEvents = await getEvents(params);
-  const publishedEvents = allEvents?.data?.filter((event) => event?.published);
+  const publishedEvents = allEvents?.data?.filter(
+    (event) => event?.published && event?.eventDetails?.eventVisibility !== false
+  );
 
   return {
     ...allEvents,
