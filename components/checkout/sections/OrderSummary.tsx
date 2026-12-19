@@ -84,7 +84,7 @@ export default function OrderSummary({
             </p>
           </div>
           <h4 className="text-[#F9F7F4] font-semibold">
-            {isFreeTicket ? "FREE" : `₦${ticketData.price.toLocaleString()}`}
+            {isFreeTicket ? "Guest Access" : `₦${ticketData.price.toLocaleString()}`}
           </h4>
         </div>
 
