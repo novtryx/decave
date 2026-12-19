@@ -110,7 +110,7 @@ export default function EventTickets({
           name={ticket.ticketName}
           price={
             Number(ticket.price) === 0
-              ? "FREE"
+              ? "GUEST ACCESS"
               : `${ticket.currency} ${ticket.price.toLocaleString()}`
           }
           features={ticket.benefits}
