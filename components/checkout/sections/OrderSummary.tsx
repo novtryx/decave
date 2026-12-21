@@ -64,9 +64,12 @@ export default function OrderSummary({
       ? `₦${(ticketData.originalPrice - ticketData.price).toLocaleString()}`
       : null;
 
+  // Free (Guest Access) tickets are limited to one per person.
+  const maxQuantity = isFreeTicket ? 1 : MAX_QUANTITY;
+
   const handleQuantityChange = (newQuantity: number) => {
     if (newQuantity < 1) return;
-    if (newQuantity > MAX_QUANTITY) return; // Fix for Issue #2: Max limit of 5
+    if (newQuantity > maxQuantity) return; // Max 5, or 1 for free tickets
     setQuantity(newQuantity);
   };
 
@@ -100,7 +103,7 @@ export default function OrderSummary({
           <div className="flex items-center justify-between">
             <div>
               <p className="text-[#F9F7F4] font-medium">Quantity</p>
-              <p className="text-[#99A1AF] text-sm">Select number of tickets (max {MAX_QUANTITY})</p>
+              <p className="text-[#99A1AF] text-sm">Select number of tickets (max {maxQuantity})</p>
             </div>
             <div className="flex items-center gap-4">
               <button 
@@ -115,7 +118,7 @@ export default function OrderSummary({
               </span>
               <button 
                 onClick={() => handleQuantityChange(quantity + 1)}
-                disabled={quantity >= MAX_QUANTITY || isProcessing}
+                disabled={quantity >= maxQuantity || isProcessing}
                 className="w-10 h-10 rounded-full bg-[#2a2a2a] flex items-center justify-center text-white text-lg hover:bg-[#3a3a3a] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
               >
                 +
@@ -124,10 +127,12 @@ export default function OrderSummary({
           </div>
           
           {/* Max quantity indicator */}
-          {quantity >= MAX_QUANTITY && (
+          {quantity >= maxQuantity && (
             <div className="mt-3 p-2 bg-[#3A2A1A] border border-[#CCA33A] rounded-lg">
               <p className="text-[#CCA33A] text-sm font-medium">
-                ℹ️ Maximum {MAX_QUANTITY} tickets per purchase
+                {isFreeTicket
+                  ? "ℹ️ Guest Access is limited to 1 ticket per person"
+                  : `ℹ️ Maximum ${MAX_QUANTITY} tickets per purchase`}
               </p>
             </div>
           )}
